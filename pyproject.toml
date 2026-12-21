@@ -7,25 +7,21 @@ name = "hermes-openai-codex-web-provider"
 version = "1.0.1"
 description = "Standalone OpenAI Codex web-search provider for Hermes Agent"
 readme = "README.md"
-requires-python = ">=3.11,<3.14"
+requires-python = ">=3.14,<3.15"
 license = "MIT"
 license-files = ["LICENSE"]
 authors = [{ name = "Maximilian Ghazanfar" }]
 dependencies = [
-  "hermes-agent>=0.20.6,<0.21",
+  # Hermes v1.0.8 reports 1.0.6 to pip. plugin.yaml checks the release version.
+  "hermes-agent>=1.0.6,<1.1",
   "httpx>=0.28,<0.29",
 ]
 classifiers = [
   "Development Status :: 4 - Beta",
   "License :: OSI Approved :: MIT License",
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.11",
-  "Programming Language :: Python :: 3.12",
-  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
 ]
-
-[project.entry-points."hermes_agent.plugins"]
-openai-codex-web = "hermes_openai_codex_web_provider"
 
 [project.urls]
 Homepage = "https://github.com/mazzanfar/hermes-openai-codex-web-provider"
