@@ -4,24 +4,22 @@ Standalone, search-only web provider for [Hermes Agent](https://github.com/NousR
 
 ## Requirements
 
-- Hermes Agent 0.20.6 or newer
+- Python 3.14
+- Hermes Agent 1.0.8 or newer in the 1.0 series
 - A ChatGPT account with Codex access
 - A Codex model ID accepted for that account
 
 ## Install
 
-Install from GitHub and enable the plugin:
+Use the Hermes plugin installer to install from GitHub and enable the plugin:
 
 ```bash
 hermes plugins install mazzanfar/hermes-openai-codex-web-provider --enable
 ```
 
-Pip installation into the same Python environment as Hermes:
-
-```bash
-pip install git+https://github.com/mazzanfar/hermes-openai-codex-web-provider.git
-hermes plugins enable openai-codex-web
-```
+This is the only supported installation method. Hermes checks the running
+release against `plugin.yaml`. Both Hermes v1.0.7 and v1.0.8 report version
+1.0.6 to pip, so the wheel does not register a plugin.
 
 Authenticate with the existing Hermes Codex provider:
 
@@ -53,7 +51,7 @@ if you also use `web_extract`.
 
 ## Development
 
-Run the native plugin validator and focused tests:
+With pytest and Hatchling installed, run the native plugin validator and tests:
 
 ```bash
 hermes plugins doctor . --ci
